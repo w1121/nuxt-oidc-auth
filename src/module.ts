@@ -89,9 +89,11 @@ export {}
 `,
     })
 
-    nuxt.hook('prepare:types', ({ nodeReferences, sharedReferences }) => {
-      sharedReferences.push({ path: schemaTemplate.dst })
-      nodeReferences.push({ path: schemaTemplate.dst })
+    nuxt.hook('prepare:types', (payload) => {
+      payload.sharedReferences ||= [];
+      payload.nodeReferences ||= [];
+      payload.sharedReferences.push({ path: schemaTemplate.dst })
+      payload.nodeReferences.push({ path: schemaTemplate.dst })
     })
 
     nuxt.hook('nitro:prepare:types', ({ references }) => {
